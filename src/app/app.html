@@ -1,0 +1,130 @@
+<div class="container">
+
+  <header>
+    <h1>🛒 Shopping Cart</h1>
+    <p>Manage your product</p>
+  </header>
+
+
+  <section class="products-section">
+
+    <h2>Available Products</h2>
+
+    <div class="products-grid">
+
+      @for (product of products; track product.id) {
+
+        <div class="product-card">
+
+          <div class="product-icon">
+            🛍️
+          </div>
+
+          <h3>{{ product.name }}</h3>
+
+          <p class="price">
+            {{ product.price }} EGP
+          </p>
+
+          <button
+            class="add-btn"
+            (click)="addToCart(product)"
+          >
+            Add To Cart
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+
+  <section class="cart-section">
+
+    <div class="cart-header">
+
+      <h2>
+        🛒 Your Cart
+      </h2>
+
+      <span class="cart-count">
+        {{ cart().length }} Items
+      </span>
+
+    </div>
+
+
+    @if (cart().length === 0) {
+
+      <div class="empty-cart">
+
+        <div class="empty-icon">
+          🛒
+        </div>
+
+        <h3>Your cart is empty</h3>
+
+        <p>
+          Add some products to get started!
+        </p>
+
+      </div>
+
+    }
+    @else {
+
+      <div class="cart-items">
+
+        @for (product of cart(); track product.id) {
+
+          <div class="cart-item">
+
+            <div>
+
+              <h3>
+                {{ product.name }}
+              </h3>
+
+              <p>
+                {{ product.price }} EGP
+              </p>
+
+            </div>
+
+            <button
+              class="remove-btn"
+              (click)="removeFromCart(product.id)"
+            >
+              Remove
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+
+      <div class="cart-summary">
+
+        <h2>
+          Total: {{ totalPrice() }} EGP
+        </h2>
+
+        <button
+          class="clear-btn"
+          (click)="clearCart()"
+        >
+          Clear Cart
+        </button>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>
